@@ -2,21 +2,12 @@ import numpy as np
 import pandas as pd
 df=pd.read_csv("projects/froud.csv",encoding="latin1")
 ac=df["Class"].to_numpy()
-# print(df.info())
-# print(df.isnull().sum())
 normal=df[df["Class"]==0]
 froud=df[df["Class"]==1]
-# #print(df.head(5))
-# print("total normal: ",len(normal))
-# print("total froud: ",len(froud))
-# df.groupby("Class")["Amount"].mean()
-# df.groupby("Class")["Amount"].max()
 amounts=df["Amount"].to_numpy()
 mean=np.mean(amounts)
 print("normal: ",np.mean(normal))
 print("froud: ",np.mean(froud))
-# print("percentile: ",np.percentile(amounts,99))
-# print("median: ",np.median(amounts))
 print("froud : ",np.max(froud))
 std=np.std(amounts)
 zscore=np.abs(amounts-mean)/std
